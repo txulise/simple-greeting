@@ -113,7 +113,7 @@ tbody tr:hover{background:#f8fbf8}
  .topbar{position:relative;inset:auto;width:auto;height:auto;margin:0;padding:14px 14px 12px;background:#172b21;border-radius:0 0 16px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
  .brand{padding:0}.brand h1{font-size:17px}.brand p{font-size:10px}
  .top-actions{position:static;width:auto;display:flex;flex-direction:row;align-items:center;gap:5px}
- .top-actions .role-switch{display:none}.top-actions .btn{width:auto;padding:8px 9px;font-size:10px;justify-content:center}.top-actions #restoreBtn{display:none}
+ .top-actions{flex-wrap:wrap;justify-content:flex-end}.top-actions .role-switch{display:flex;order:3;width:100%;justify-content:stretch}.top-actions .role-switch button{font-size:10px;padding:7px 9px}.top-actions .btn{width:auto;padding:8px 9px;font-size:10px;justify-content:center}.top-actions #restoreBtn{display:none}
  .main-nav{position:relative;inset:auto;width:auto;bottom:auto;top:auto;background:#20392b;margin:10px 10px 0;padding:8px;border:0;border-radius:11px;display:flex;flex-direction:row;gap:4px;overflow-x:auto}
  .main-nav:before{display:none}.nav-item{padding:9px 11px;font-size:10px}.nav-item:before{display:none}
  .shell{padding:23px 13px 36px}
@@ -125,7 +125,7 @@ tbody tr:hover{background:#f8fbf8}
 }
 
 
-/* Product catalogue imagery and merchandising details */
+.nav-item:focus-visible,.btn:focus-visible,.icon-btn:focus-visible{outline:3px solid #93b99c;outline-offset:2px}\n.product-card-identity{flex:1}\n@media(max-width:700px){.topbar{flex-wrap:wrap}.top-actions{width:100%;justify-content:flex-start}.top-actions .role-switch{order:0;width:auto;flex:1}.top-actions .btn{flex:0 0 auto}.main-nav{position:sticky;top:0;z-index:30;margin:10px 10px 0}.shell{padding-top:12px}}\n/* Product catalogue imagery and merchandising details */
 .product-cell{display:flex;align-items:center;gap:12px;min-width:245px}
 .product-thumb{width:46px;height:46px;flex:0 0 46px;object-fit:cover;border-radius:9px;background:#edf2ec;border:1px solid #e7ece5}
 .product-thumb.image-failed{visibility:hidden}
@@ -182,7 +182,7 @@ const money = n => new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR
 const stamp = () => new Date().toISOString();
 const initialProducts = () => SEED.map((x,i)=>({id:'P'+String(i+1).padStart(3,'0'),name:x[0],category:x[1],unit:x[2],price:x[3],min:x[4],stock:x[5],sku:'FER-'+String(i+1).padStart(4,'0'),image:imageForCategory(x[1])}));
 let products=[], movements=[], role='admin';
-function load(){try{const raw=localStorage.getItem('ferrostock-v1');if(raw){const d=JSON.parse(raw);if(Array.isArray(d.products)&&Array.isArray(d.movements)){products=d.products;movements=d.movements;ensureProductFields();return}}}catch(e){console.warn('Dados locais inválidos; catálogo inicial carregado.',e)}products=initialProducts();movements=[];save()}
+function ensureSeedCatalog(){let changed=false;const ids=new Set(products.map(p=>String(p.id))),skus=new Set(products.map(p=>String(p.sku||'').toLowerCase())),names=new Set(products.map(p=>String(p.name||'').trim().toLocaleLowerCase('pt')));for(const seed of initialProducts()){const name=seed.name.trim().toLocaleLowerCase('pt');if(ids.has(seed.id)||skus.has(seed.sku.toLowerCase())||names.has(name))continue;products.push(seed);ids.add(seed.id);skus.add(seed.sku.toLowerCase());names.add(name);changed=true}if(changed)save();return changed}\nfunction load(){try{const raw=localStorage.getItem('ferrostock-v1');if(raw){const d=JSON.parse(raw);if(Array.isArray(d.products)&&Array.isArray(d.movements)){products=d.products;movements=d.movements;ensureProductFields();ensureSeedCatalog();return}}}catch(e){console.warn('Dados locais inválidos; catálogo inicial carregado.',e)}products=initialProducts();movements=[];save()}
 function save(){localStorage.setItem('ferrostock-v1',JSON.stringify({version:1,products,movements,savedAt:stamp()}))}
 function status(p){return p.stock<=0?'out':p.stock<=p.min?'low':'ok'}
 function statusText(s){return s==='out'?'STOCK ESGOTADO':s==='low'?'STOCK BAIXO':'DISPONÍVEL'}
@@ -232,18 +232,16 @@ function saveBusiness(){localStorage.setItem(BUSINESS_KEY,JSON.stringify(busines
 function fmtDate(v){return new Date(v).toLocaleDateString('pt-PT',{day:'2-digit',month:'short',year:'numeric'})}
 function newId(prefix){return prefix+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function setView(view){
+ const dashboard=view==='dashboard',productsView=view==='products',historyView=view==='history',moduleView=!dashboard&&!productsView&&!historyView;
  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
- const dashboard=['dashboardHeading','dashboardStats','dashboardAttention','productsPanel','historyPanel'];
- dashboard.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle('hidden',view!=='dashboard'&&(view!=='products'||id!=='productsPanel')&&(view!=='history'||id!=='historyPanel'))});
- // On the dashboard, show all original overview sections. Product and history views focus their respective panels.
- if(view==='dashboard')dashboard.forEach(id=>document.getElementById(id)?.classList.remove('hidden'));
- document.getElementById('workspace').classList.toggle('hidden',['dashboard','products','history'].includes(view));
- if(view==='products')document.getElementById('productsPanel').classList.remove('hidden');
- if(view==='history')document.getElementById('historyPanel').classList.remove('hidden');
- if(view==='products')document.getElementById('dashboardHeading').classList.add('hidden');
- if(view==='history'){document.getElementById('dashboardHeading').classList.add('hidden');}
- if(view==='products'||view==='history'){document.getElementById('dashboardStats').classList.add('hidden');document.getElementById('dashboardAttention').classList.add('hidden');if(view==='products')document.getElementById('historyPanel').classList.add('hidden');else document.getElementById('productsPanel').classList.add('hidden')}
- if(!['dashboard','products','history'].includes(view))renderModule(view);
+ document.getElementById('dashboardHeading').classList.toggle('hidden',!dashboard);
+ document.getElementById('dashboardStats').classList.toggle('hidden',!dashboard);
+ document.getElementById('dashboardAttention').classList.toggle('hidden',!dashboard);
+ document.getElementById('productsPanel').classList.toggle('hidden',!(dashboard||productsView));
+ document.getElementById('historyPanel').classList.toggle('hidden',!(dashboard||historyView));
+ document.getElementById('workspace').classList.toggle('hidden',!moduleView);
+ if(moduleView)renderModule(view);
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 function moduleHead(kicker,title,desc,action=''){return '<div class="module-head"><div><div class="eyebrow">'+kicker+'</div><h2>'+title+'</h2><p>'+desc+'</p></div>'+action+'</div>'}
 function emptyState(title,desc){return '<div class="module-empty"><strong>'+title+'</strong>'+desc+'</div>'}
@@ -286,7 +284,7 @@ function transactionForm(type){
  p.stock=after;if(!sales)p.price=unitPrice;addMovement(p,sales?'Saída':'Entrada',quantity,before,after,(sales?'Venda ':'Compra ')+record.number+(record.note?' · '+record.note:''));(sales?business.sales:business.purchases).push(record);save();saveBusiness();closeModal();render();setView(sales?'sales':'purchases');toast((sales?'Venda':'Compra')+' registada e stock atualizado.');
  };
 }
-document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+document.querySelector('.main-nav').addEventListener('click',e=>{const b=e.target.closest('.nav-item');if(b)setView(b.dataset.view)});
 document.getElementById('workspace').addEventListener('click',e=>{
  const edit=e.target.closest('[data-record]');if(edit){const type=edit.dataset.record,list=type==='client'?business.clients:business.suppliers,rec=list.find(x=>x.id===edit.dataset.id);if(rec)personForm(type,rec);return}
  const del=e.target.closest('[data-delete]');if(del){const type=del.dataset.delete,list=type==='client'?business.clients:business.suppliers;if(confirm('Apagar este registo? O histórico de operações não será alterado.')){const i=list.findIndex(x=>x.id===del.dataset.id);if(i>=0)list.splice(i,1);saveBusiness();renderModule(type==='client'?'clients':'suppliers');toast('Registo removido.')}} 
