@@ -369,7 +369,7 @@ function setView(view){
  if(moduleView)renderModule(view);
  window.scrollTo({top:0,behavior:'smooth'});
 }
-function moduleHead(kicker,title,desc,action=''){const label=kicker.toLocaleLowerCase('pt-PT').replace(/(^|\\s)\\p{L}/gu,c=>c.toLocaleUpperCase('pt-PT'));return '<div class="module-head"><div><div class="eyebrow">'+label+'</div><h2>'+title+'</h2><p>'+desc+'</p></div>'+action+'</div>'}
+function moduleHead(kicker,title,desc,action=''){const label=kicker.toLocaleLowerCase('pt-PT').replace(/(^|\s)([a-zà-ú])/g,(_,space,letter)=>space+letter.toLocaleUpperCase('pt-PT'));return '<div class="module-head"><div><div class="eyebrow">'+label+'</div><h2>'+title+'</h2><p>'+desc+'</p></div>'+action+'</div>'}
 function emptyState(title,desc){return '<div class="module-empty"><strong>'+title+'</strong>'+desc+'</div>'}
 function productOptions(){return products.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' · '+p.stock+' '+esc(p.unit)+' disponíveis</option>').join('')}
 function clientOptions(){return '<option value="">Consumidor final / não associado</option>'+business.clients.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('')}
