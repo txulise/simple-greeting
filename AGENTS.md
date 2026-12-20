@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## FerroStock
+- The app itself is the self-contained page `public/ferrostock.html` (vanilla JS, data in localStorage); `/` shows it full-screen. Why: imported as a single HTML file and kept intact so nothing changes for the user. Edit the app there.
