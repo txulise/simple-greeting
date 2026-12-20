@@ -2,7 +2,7 @@
 <html lang="pt">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f7fb"><title>FerroStock — Gestão de Stock</title>
+<meta name="theme-color" content="#f1f3ee"><title>FerroStock — Gestão de Stock</title>
 <style>
 :root{--ink:#17251f;--muted:#718078;--line:#e5ebe6;--bg:#f4f7f4;--white:#fff;--green:#236b4b;--green2:#e8f4ec;--amber:#a96813;--amberbg:#fff4df;--red:#b83b35;--redbg:#fff0ef;--shadow:0 8px 28px #1d33200b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1500px;margin:auto;padding:26px 34px 50px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:13px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:22px}.brand h1{font-size:19px;letter-spacing:-.5px;margin:0}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;align-items:center;gap:10px}.role-switch{display:flex;background:#e9efea;border-radius:10px;padding:4px}.role-switch button{border:0;background:transparent;padding:8px 12px;border-radius:7px;color:#65736b;font-size:12px;font-weight:650}.role-switch button.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px #15251a1c}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 13px;border-radius:9px;font-weight:650;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn:hover{border-color:#aabbb0;background:#fbfdfb}.btn.primary{background:var(--green);border-color:var(--green);color:#fff}.btn.primary:hover{background:#19563b}.btn.danger{color:var(--red);border-color:#f0d5d3}.btn:disabled{opacity:.42;cursor:not-allowed}.page-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:19px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--green);text-transform:uppercase}.page-heading h2{font-size:26px;letter-spacing:-1px;margin:3px 0}.page-heading p{margin:0;color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-bottom:22px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 17px;box-shadow:var(--shadow)}.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;font-weight:650}.stat-icon{width:28px;height:28px;border-radius:8px;background:#f0f5f1;display:grid;place-items:center;color:var(--green);font-size:14px}.stat strong{display:block;font-size:25px;letter-spacing:-.8px;margin-top:9px}.stat small{color:var(--muted);font-size:10px}.stat.warn .stat-icon{background:var(--amberbg);color:var(--amber)}.stat.bad .stat-icon{background:var(--redbg);color:var(--red)}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.toolbar{padding:16px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);flex-wrap:wrap}.search{position:relative;flex:1;min-width:210px}.search input{width:100%;padding:10px 12px 10px 35px;border:1px solid var(--line);border-radius:9px;outline:none;background:#fbfcfb}.search input:focus,input:focus,select:focus,textarea:focus{border-color:#76a88b;box-shadow:0 0 0 3px #236b4b14;outline:none}.search span{position:absolute;left:12px;top:8px;color:#849188;font-size:16px}.toolbar select{padding:10px 30px 10px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#4b5b51;min-width:140px}.count{font-size:11px;color:var(--muted);margin-left:auto}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#849188;font-size:10px;text-transform:uppercase;letter-spacing:.7px;font-weight:750;background:#fbfcfb;padding:12px 16px;border-bottom:1px solid var(--line)}td{padding:13px 16px;border-bottom:1px solid #edf1ed;font-size:12px}tbody tr:hover{background:#fbfdfb}tbody tr:last-child td{border-bottom:0}.product-name{font-weight:700;font-size:12px}.sku{font-size:10px;color:#8a978f;margin-top:2px}.category{color:#65736b}.qty{font-weight:750;font-variant-numeric:tabular-nums}.unit{color:#849188;font-weight:450}.price{font-variant-numeric:tabular-nums;font-weight:650}.pill{display:inline-flex;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:750}.pill.ok{background:var(--green2);color:var(--green)}.pill.low{background:var(--amberbg);color:var(--amber)}.pill.out{background:var(--redbg);color:var(--red)}.row-actions{display:flex;gap:5px}.icon-btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 8px;font-size:11px;color:#536259}.icon-btn:hover{background:#f2f7f3}.empty{padding:40px;text-align:center;color:var(--muted)}.footnote{padding:12px 16px;border-top:1px solid var(--line);color:#87938b;font-size:10px;display:flex;justify-content:space-between}.admin-only{display:initial}.hidden{display:none!important}.modal-backdrop{position:fixed;inset:0;background:#0d1a13a6;display:grid;place-items:center;padding:18px;z-index:5}.modal{background:#fff;border-radius:16px;width:min(520px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 70px #0003}.modal-head{padding:19px 21px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0;font-size:17px}.modal-body{padding:20px 21px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700;color:#526158}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0}.field textarea{min-height:70px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:19px}.notice{padding:10px 12px;border-radius:9px;background:#f2f7f3;color:#496455;font-size:11px;margin-bottom:15px}.notice.error{background:var(--redbg);color:var(--red)}.tabs{display:flex;gap:7px;padding:14px 16px;border-bottom:1px solid var(--line)}.tab{border:0;background:transparent;color:#748178;padding:7px 10px;border-radius:7px;font-size:11px;font-weight:700}.tab.active{background:#eaf3ed;color:var(--green)}.movement-table td{font-size:11px}.movement-type{font-weight:750}.movement-type.in{color:var(--green)}.movement-type.out{color:var(--red)}.toast{position:fixed;bottom:22px;right:22px;background:var(--ink);color:#fff;padding:12px 17px;border-radius:10px;box-shadow:0 8px 30px #0002;z-index:9;font-size:12px;animation:up .2s ease}@keyframes up{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}.mobile-cards{display:none}
@@ -261,9 +261,282 @@ tbody tr:hover{background:#f8faff}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* FerroStock · Balcão de Precisão — design system anti-slop */
+:root{
+  --ink:#263331;
+  --muted:#66736f;
+  --line:#d8dfda;
+  --bg:#f1f3ee;
+  --white:#fff;
+  --green:#1f625b;
+  --green2:#e4efeb;
+  --amber:#8b602c;
+  --amberbg:#f4ecdf;
+  --red:#a64038;
+  --redbg:#f7e9e6;
+  --shadow:none;
+}
+html{background:var(--bg);color-scheme:light}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"Aptos","Segoe UI Variable","Segoe UI",sans-serif;
+  font-size:14px;line-height:1.5;
+  font-variant-numeric:tabular-nums;
+}
+.shell{max-width:none;margin:0;padding:30px 42px 60px 292px}
+.topbar{
+  position:fixed;z-index:40;inset:0 auto 0 0;width:252px;height:100vh;
+  display:block;margin:0;padding:25px 16px;
+  background:#e9ede7;color:var(--ink);
+  border-right:1px solid #d5ddd6;box-shadow:none;
+}
+.brand{padding:0 7px;gap:11px}
+.logo{
+  width:39px;height:39px;border-radius:7px;
+  background:var(--green);color:#fff;box-shadow:none;
+  font-size:19px;font-weight:800;
+}
+.brand h1{font-size:18px;font-weight:760;letter-spacing:-.55px;color:var(--ink)}
+.brand p{font-size:10px;color:var(--muted);letter-spacing:.015em}
+.main-nav{
+  position:fixed;z-index:41;left:16px;top:104px;bottom:158px;width:220px;
+  display:flex;flex-direction:column;align-items:stretch;gap:3px;
+  overflow-y:auto;padding:13px 0 0;margin:0;
+  border:0;border-top:1px solid #d5ddd6;border-radius:0;
+  background:transparent;box-shadow:none;
+}
+.main-nav:before{
+  content:"ÁREAS DE TRABALHO";display:block;padding:7px 10px 10px;
+  color:#6c7974;font-size:9px;font-weight:750;letter-spacing:1.15px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;text-align:left;
+  min-height:39px;padding:9px 11px;border:0;border-radius:5px;
+  background:transparent;color:#4e5e59;
+  font-size:12px;font-weight:650;letter-spacing:.005em;
+  transition:background-color .14s ease,color .14s ease;
+}
+.nav-item:before{width:5px;height:5px;border:1px solid currentColor;border-radius:1px;opacity:.65}
+.nav-item:hover{background:#dfe7e0;color:#253b36}
+.nav-item.active{
+  background:#d5e5df;color:#174e48;box-shadow:inset 2px 0 0 var(--green);
+}
+.nav-item.active:before{background:var(--green);border-color:var(--green)}
+.top-actions{
+  position:absolute;left:16px;right:16px;bottom:18px;
+  display:flex;flex-direction:column;align-items:stretch;gap:7px;
+}
+.role-switch{background:#dfe5df;border:1px solid #d3dbd4;border-radius:5px;padding:3px}
+.role-switch button{flex:1;padding:8px 7px;border-radius:3px;color:#586760;font-size:11px}
+.role-switch button.active{background:#fff;color:var(--ink);box-shadow:none}
+.top-actions .btn{
+  width:100%;justify-content:flex-start;padding:9px 11px;
+  border:1px solid #d3dbd4;border-radius:5px;background:#f7f8f4;color:#40514b;
+}
+.top-actions .btn:hover{background:#fff;border-color:#aebdb4;transform:none}
+.page-heading{align-items:center;margin:3px 0 22px;gap:20px}
+.eyebrow{color:#65736e;font-size:9px;letter-spacing:1.35px;font-weight:750}
+.page-heading h2{margin:5px 0 3px;color:#253431;font-size:29px;font-weight:730;letter-spacing:-.95px}
+.page-heading p{color:#62706b;font-size:12px}
+.btn{
+  min-height:36px;padding:8px 12px;border:1px solid #d4ddd6;
+  border-radius:5px;background:#fff;color:#344540;
+  font-size:11px;font-weight:680;box-shadow:none;
+  transition:background-color .14s,border-color .14s,color .14s;
+}
+.btn:hover{background:#f8faf7;border-color:#9eafa5;transform:none}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff;box-shadow:none}
+.btn.primary:hover{background:#174f49;border-color:#174f49}
+.btn.danger{color:var(--red);border-color:#e8c9c4;background:#fff}
+.stats{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:0;margin:0 0 23px;padding:13px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.stat{
+  min-height:0;padding:7px 17px 7px 0;margin-right:17px;
+  border:0;border-right:1px solid var(--line);border-radius:0;
+  background:transparent;box-shadow:none;
+}
+.stat:last-child{border-right:0;margin-right:0}
+.stat-head{color:#64716d;font-size:10px;font-weight:680;gap:8px}
+.stat-icon{width:22px;height:22px;border-radius:4px;background:#e1ebe5;color:var(--green);font-size:12px}
+.stat strong{margin-top:7px;color:#263633;font-size:27px;font-weight:740;letter-spacing:-.8px}
+.stat small{font-size:10px;color:#697772}
+.stat.warn .stat-icon{background:var(--amberbg);color:var(--amber)}
+.stat.bad .stat-icon{background:var(--redbg);color:var(--red)}
+.panel{
+  border:1px solid #d9e0da;border-radius:6px;
+  background:#fbfcf9;box-shadow:none;
+}
+.attention-panel{
+  margin:0 0 20px;padding:14px 17px 12px;
+  border:0;border-top:2px solid #a87a45;border-bottom:1px solid var(--line);
+  border-radius:0;background:#ecefe9;box-shadow:none;
+}
+.attention-head{margin-bottom:7px}
+.attention-head h3,.section-heading h3{margin:0;color:#2d3b37;font-size:13px;font-weight:740}
+.attention-head p{margin:3px 0 0;color:#65726d;font-size:10px}
+.attention-list{display:grid;grid-template-columns:1fr;gap:0}
+.attention-item{
+  min-height:40px;padding:8px 0;border:0;border-bottom:1px solid #d9e0d9;
+  border-radius:0;background:transparent;
+}
+.attention-item:last-child{border-bottom:0}
+.attention-item strong{font-size:11px;color:#2c3b36}
+.attention-item small{font-size:10px;color:#64716c}
+.attention-empty{padding:9px 0;background:transparent;border-radius:0;color:#52635b}
+.toolbar{padding:12px 14px;background:#fbfcf9;border-bottom:1px solid var(--line)}
+.search input,.toolbar select,.module-search{
+  min-height:36px;padding-top:8px;padding-bottom:8px;
+  border:1px solid #d5ded7;border-radius:5px;background:#fff;color:#2f403a;
+}
+.search input::placeholder,.module-search::placeholder{color:#7b8782}
+.search input:focus,input:focus,select:focus,textarea:focus,
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:#47847b;box-shadow:0 0 0 2px rgba(31,98,91,.13);outline:none;
+}
+.table-wrap th,.module-table th{
+  padding:11px 14px;background:#edf1eb;color:#596861;
+  border-bottom:1px solid #d8dfd9;font-size:9px;letter-spacing:.075em;
+}
+.table-wrap td,.module-table td{
+  padding:12px 14px;border-bottom:1px solid #e6ebe6;
+  color:#3e4d48;font-size:11px;
+}
+tbody tr:hover{background:#f1f5f0}
+.product-name{color:#263b35;font-size:11px;font-weight:740}
+.sku{color:#6e7c76;font-size:9px}
+.category{color:#5d6c66}
+.qty,.price{font-variant-numeric:tabular-nums}
+.pill{padding:4px 7px;border-radius:3px;font-size:9px;font-weight:730}
+.pill.ok{background:#e2eee8;color:#245a47}
+.pill.low{background:#f2eadd;color:#805923}
+.pill.out{background:#f5e5e2;color:#943b34}
+.icon-btn{border:1px solid #d5ded7;border-radius:4px;background:#fff;color:#43554e}
+.icon-btn:hover{background:#edf3ee;border-color:#9fb3a7}
+.footnote{padding:11px 14px;background:#f5f7f2;border-top:1px solid var(--line);color:#68756f}
+.main-nav .nav-item:focus-visible,.btn:focus-visible,.icon-btn:focus-visible,
+.tab:focus-visible,.role-switch button:focus-visible{
+  outline:2px solid #1f625b;outline-offset:2px;
+}
+.module-panel{
+  margin:0 42px 38px 292px;border:1px solid #d9e0da;
+  border-radius:6px;background:#fbfcf9;box-shadow:none;
+}
+.module-head{padding:19px 21px 16px;background:#f4f6f1;border-bottom:1px solid var(--line)}
+.module-head h2{color:#263833;font-size:21px;font-weight:730;letter-spacing:-.55px}
+.module-head p{color:#64716c;font-size:11px}
+.module-content{padding:17px 21px 22px}
+.metric-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+  margin:0 0 17px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.metric-card{
+  padding:10px 15px 10px 0;border:0;border-right:1px solid var(--line);
+  border-radius:0;background:transparent;
+}
+.metric-card:last-child{border-right:0}
+.metric-card span{color:#66746e;font-size:9px;letter-spacing:.07em}
+.metric-card strong{margin-top:5px;color:#293a35;font-size:22px;font-weight:730}
+.module-search{border-radius:5px}
+.module-table th{background:#edf1eb}
+.module-table td{padding:12px 13px}
+.module-empty{padding:32px 12px;color:#68756f}
+.module-empty strong{color:#2c3d37}
+.inline-note{padding:11px 13px;border:1px solid #dce5dc;border-left:3px solid var(--green);border-radius:3px;background:#eef3ed;color:#4d6258}
+.modal-backdrop{background:rgba(28,42,38,.52);backdrop-filter:none}
+.modal{border:1px solid #d9e0da;border-radius:7px;box-shadow:0 18px 48px rgba(25,42,35,.18)}
+.modal-head{padding:17px 20px;background:#f4f6f1;border-bottom:1px solid var(--line)}
+.modal-head h3{color:#2a3a35;font-size:16px}
+.modal-body{padding:19px 20px}
+.field label{color:#465750;font-size:10px;font-weight:720}
+.field input,.field select,.field textarea{
+  border:1px solid #d5ded7;border-radius:5px;background:#fff;color:#293a35;
+}
+.notice{border-radius:4px;background:#eaf1ec;color:#405e50}
+.notice.error{background:var(--redbg);color:var(--red)}
+.toast{background:#263633;border:1px solid #40534c;border-radius:5px;box-shadow:0 8px 24px rgba(25,42,35,.18)}
+.product-card{border:1px solid #d9e0da;border-radius:5px;background:#fbfcf9;box-shadow:none}
+.product-card .product-name{font-size:12px}
+.tabs{padding:12px 14px;border-bottom:1px solid var(--line)}
+.tab{border-radius:4px;color:#65736d}
+.tab.active{background:#e1ece6;color:#1f5b52}
+@media(max-width:1050px){
+  .shell{padding-left:280px;padding-right:24px}
+  .module-panel{margin-left:280px;margin-right:24px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:8px}
+  .stat:nth-child(3){border-right:0}
+}
+@media(max-width:700px){
+  .topbar{
+    position:relative;inset:auto;width:auto;height:auto;margin:0;padding:14px 15px 12px;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    background:#e9ede7;border:0;border-bottom:1px solid #d5ddd6;border-radius:0;box-shadow:none;
+  }
+  .brand{padding:0;gap:10px}
+  .brand h1{color:var(--ink);font-size:17px}
+  .brand p{color:var(--muted)}
+  .logo{width:35px;height:35px;background:var(--green);color:#fff}
+  .top-actions{
+    position:static;width:100%;margin:0;display:flex;flex-direction:row;
+    align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:6px;
+  }
+  .top-actions .btn{width:auto;min-height:32px;padding:7px 9px;font-size:10px;justify-content:center}
+  .role-switch{flex:0 0 auto;order:0}
+  .role-switch button{padding:7px 8px;font-size:10px}
+  .main-nav{
+    position:sticky;inset:auto;top:0;bottom:auto;width:auto;height:auto;
+    z-index:35;display:flex;flex-direction:row;align-items:center;gap:3px;
+    overflow-x:auto;margin:0;padding:7px 10px;border:0;border-bottom:1px solid var(--line);
+    border-radius:0;background:#f7f8f4;box-shadow:none;scrollbar-width:none;
+  }
+  .main-nav:before{display:none}
+  .nav-item{flex:0 0 auto;min-height:34px;padding:7px 9px;font-size:10px}
+  .nav-item:before{display:none}
+  .nav-item.active{background:#dce9e3;box-shadow:none}
+  .shell{padding:19px 14px 30px}
+  .page-heading{align-items:flex-start;margin:0 0 17px;gap:12px}
+  .page-heading h2{font-size:23px}
+  .page-heading p{max-width:250px;font-size:11px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 0;row-gap:0}
+  .stat{padding:9px 10px 9px 0;margin:0 10px 0 0;min-height:0}
+  .stat:nth-child(2n){border-right:0;margin-right:0}
+  .stat strong{font-size:23px}
+  .stat-head{font-size:9px}
+  .attention-panel{padding:12px 13px;margin-bottom:15px}
+  .attention-list{grid-template-columns:1fr}
+  .toolbar{padding:10px;gap:7px}
+  .search{flex-basis:100%}
+  .toolbar select{flex:1;min-width:0}
+  .module-panel{margin:0 14px 25px}
+  .module-head{padding:15px}
+  .module-head h2{font-size:19px}
+  .module-content{padding:13px}
+  .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric-card{padding:9px 10px 9px 0}
+  .metric-card:nth-child(2n){border-right:0}
+}
+@media(max-width:420px){
+  .shell{padding:15px 11px 25px}
+  .topbar{padding:11px}
+  .top-actions{gap:5px}
+  .top-actions .btn{font-size:9px;padding:6px 7px}
+  .page-heading h2{font-size:21px}
+  .page-heading .btn{padding:7px 8px;font-size:10px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat strong{font-size:21px}
+  .footnote{font-size:9px;gap:7px;flex-wrap:wrap}
+  .module-panel{margin:0 11px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style></head>
 <body><main class="shell">
-<header class="topbar"><div class="brand"><div class="logo" aria-hidden="true">F</div><div><h1>FerroStock</h1><p>Gestão inteligente de ferragem</p></div></div><div class="top-actions"><div class="role-switch" aria-label="Modo de visualização"><button id="adminMode" class="active" type="button">Administrador</button><button id="userMode" type="button">Utilizador</button></div><button class="btn" id="backupBtn">⇩ Backup</button><button class="btn" id="restoreBtn">↺ Restaurar catálogo</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></header>
+<header class="topbar"><div class="brand"><div class="logo" aria-hidden="true">F</div><div><h1>FerroStock</h1><p>Controlo de stock · Ferragens e materiais</p></div></div><div class="top-actions"><div class="role-switch" aria-label="Modo de visualização"><button id="adminMode" class="active" type="button">Administrador</button><button id="userMode" type="button">Utilizador</button></div><button class="btn" id="backupBtn">⇩ Backup</button><button class="btn" id="restoreBtn">↺ Restaurar catálogo</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></header>
 <nav class="main-nav" aria-label="Navegação principal"><button class="nav-item active" data-view="dashboard">Visão geral</button><button class="nav-item" data-view="products">Produtos</button><button class="nav-item" data-view="clients">Clientes</button><button class="nav-item" data-view="suppliers">Fornecedores</button><button class="nav-item" data-view="sales">Vendas</button><button class="nav-item" data-view="purchases">Compras</button><button class="nav-item" data-view="reports">Relatórios</button></nav>
 <section class="page-heading" id="dashboardHeading"><div><div class="eyebrow">Painel de controlo</div><h2>Visão geral do stock</h2><p>Acompanhe os produtos, disponibilidade e movimentos da sua ferragem.</p></div><button class="btn primary admin-only" id="newProduct">＋ Novo produto</button></section>
 <section class="stats" id="dashboardStats" aria-label="Indicadores"><article class="stat"><div class="stat-head">Total de produtos <span class="stat-icon">▦</span></div><strong id="statProducts">—</strong><small>Referências no catálogo</small></article><article class="stat warn"><div class="stat-head">Stock baixo <span class="stat-icon">↘</span></div><strong id="statLow">—</strong><small>Abaixo do mínimo definido</small></article><article class="stat bad"><div class="stat-head">Esgotados <span class="stat-icon">!</span></div><strong id="statOut">—</strong><small>Sem unidades disponíveis</small></article><article class="stat"><div class="stat-head">Valor em stock <span class="stat-icon">€</span></div><strong id="statValue">—</strong><small>Estimativa ao preço de custo</small></article><article class="stat"><div class="stat-head">Movimentações <span class="stat-icon">⇄</span></div><strong id="statMoves">—</strong><small>Entradas e saídas registadas</small></article></section>
